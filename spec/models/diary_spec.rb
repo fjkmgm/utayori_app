@@ -38,7 +38,7 @@ RSpec.describe Diary, type: :model do
     end
   end
 
-  describe "和歌の自動マッチング（before_save :match_poem）" do
+  describe "和歌の自動マッチング（before_save :assign_matched_poem）" do
     let!(:kw_autumn) { Keyword.create!(name: "秋") }
     let!(:kw_moon) { Keyword.create!(name: "月") }
     let!(:poem1) { create(:poem, number: 1, poet: "天智天皇") }

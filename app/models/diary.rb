@@ -6,26 +6,11 @@ class Diary < ApplicationRecord
   validates :body, presence: true
   validates :written_on, presence: true
 
-  before_save :match_poem
+  before_save :assign_matched_poem, if: -> { will_save_change_to_title? || will_save_change_to_body? }
 
   private
 
-  def match_poem
-    text = "#{title} #{body}"
-    matched_keywords = Keyword.all.select { |kw| text.include?(kw.name) }
-
-    return if matched_keywords.empty?
-
-    # マッチしたキーワードを一番多く持つ Poem を選出
-    poem_scores = Hash.new(0)
-    matched_keywords.each do |kw|
-      kw.poems.each do |poem|
-        poem_scores[poem] += 1
-      end
-    end
-
-    # 最もマッチ数の多い一首を設定
-    best_poem = poem_scores.max_by { |_poem, count| count }&.first
-    self.poem = best_poem if best_poem
+  def assign_matched_poem
+    self.poem = PoemMatcher.call(self)
   end
 end
