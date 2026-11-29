@@ -7,7 +7,7 @@ Diary.update_all(poem_id: nil)
 
 puts "既存データをクリアしました。YAMLファイルから初期データをインポートします..."
 
-yaml_path = Rails.root.join("db", "data", "poems.yml")
+yaml_path = Rails.root.join("db/data/poems.yml")
 poems_data = YAML.load_file(yaml_path)
 
 poems_data.each do |p_hash|

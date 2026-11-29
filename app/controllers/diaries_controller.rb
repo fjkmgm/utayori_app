@@ -9,27 +9,27 @@ class DiariesController < ApplicationController
   def show; end
 
   def new
-    @diary = current_user.diaries.build(written_on: Date.today)
+    @diary = current_user.diaries.build(written_on: Time.zone.today)
   end
 
+  def edit; end
   def create
     @diary = current_user.diaries.build(diary_params)
     if @diary.save
       redirect_to @diary, notice: "日記を投稿しました"
     else
       flash.now[:alert] = "日記の投稿に失敗しました"
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
-  def edit; end
 
   def update
     if @diary.update(diary_params)
       redirect_to @diary, notice: "日記を更新しました"
     else
       flash.now[:alert] = "日記の更新に失敗しました"
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -41,10 +41,10 @@ class DiariesController < ApplicationController
   private
 
   def diary_params
-    params.require(:diary).permit(:title, :body, :written_on)
+    params.expect(diary: [ :title, :body, :written_on ])
   end
 
   def set_diary
-    @diary = current_user.diaries.find(params[:id])
+    @diary = current_user.diaries.find(params.expect(:id))
   end
 end
