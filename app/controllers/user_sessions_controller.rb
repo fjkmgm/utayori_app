@@ -8,7 +8,7 @@ class UserSessionsController < ApplicationController
       redirect_to root_path, notice: "ログインしました"
     else
       flash.now[:danger] = "ログインに失敗しました"
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
