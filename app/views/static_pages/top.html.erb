@@ -1,4 +1,43 @@
-<div class="min-h-screen flex flex-col items-center justify-center bg-slate-50 px-4">
-  <h1 class="text-4xl font-bold text-slate-800 mb-4">UTAYORI</h1>
-  <p class="text-lg text-slate-600 mb-8">日々の出来事を、三十一文字の言葉とともに記録する</p>
+<div class="max-w-4xl mx-auto px-4 py-12 sm:py-20">
+  <div class="text-center mb-16 sm:mb-20">
+    <p class="font-display italic text-sm tracking-[0.25em] text-[#9A7B4F] mb-3">Waka &amp; Daily Journal</p>
+    <h1 class="font-display text-4xl sm:text-6xl font-semibold tracking-[0.28em] text-[#22272B] mb-6 pl-[0.28em]">UTAYORI</h1>
+    <p class="font-serif text-sm sm:text-base text-[#5C5751] tracking-wider mb-10">日々の出来事を、三十一文字の言葉とともに記録する</p>
+
+    <div class="flex flex-col sm:flex-row justify-center items-center gap-3.5">
+      <% if logged_in? %>
+        <%= link_to '今日の日記を書く', new_diary_path, class: 'w-full sm:w-auto px-8 py-3 bg-[#22272B] text-[#F9F7F3] rounded-sm text-xs sm:text-sm tracking-widest hover:bg-[#384047] transition' %>
+        <%= link_to '日記一覧を見る', diaries_path, class: 'w-full sm:w-auto px-8 py-3 bg-white text-[#22272B] border border-[#D8D1C3] rounded-sm text-xs sm:text-sm tracking-widest hover:bg-[#F4F0E8] transition' %>
+      <% else %>
+        <%= link_to 'はじめる（ユーザー登録）', new_user_path, class: 'w-full sm:w-auto px-8 py-3 bg-[#22272B] text-[#F9F7F3] rounded-sm text-xs sm:text-sm tracking-widest hover:bg-[#384047] transition' %>
+        <%= link_to 'ログイン', login_path, class: 'w-full sm:w-auto px-8 py-3 bg-white text-[#22272B] border border-[#D8D1C3] rounded-sm text-xs sm:text-sm tracking-widest hover:bg-[#F4F0E8] transition' %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-[#E6E1D6] pt-12">
+    <div class="bg-white/80 p-6  rounded-sm border border-[#E6E1D6]">
+      <p class="font-display text-xs tracking-[0.2em] text-[#9A7B4F] mb-2">01 / RECORD</p>
+      <h2 class="font-serif text-base font-semibold text-[#22272B] tracking-wider mb-2">日々の想いを綴る</h2>
+      <p class="text-xs sm:text-sm text-[#68625B] leading-relaxed">
+        季節の移ろいや日常の小さな出来事を、気負わずシンプルに記録できます。
+      </p>
+    </div>
+
+    <div class="bg-white/80 p-6  rounded-sm border border-[#E6E1D6]">
+      <p class="font-display text-xs tracking-[0.2em] text-[#9A7B4F] mb-2">02 / ENCOUNTER</p>
+      <h2 class="font-serif text-base font-semibold text-[#22272B] tracking-wider mb-2">三十一文字と出会う</h2>
+      <p class="text-xs sm:text-sm text-[#68625B] leading-relaxed">
+        日記の言葉から百人一首全100首を自動で照合し、今の気持ちに重なる一首を添えます。
+      </p>
+    </div>
+
+    <div class="bg-white/80 p-6 rounded-sm border border-[#E6E1D6]">
+      <p class="font-display text-xs tracking-[0.2em] text-[#9A7B4F] mb-2">03 / APPRECIATE</p>
+      <h2 class="font-serif text-base font-semibold text-[#22272B] tracking-wider mb-2">古典の世界を味わう</h2>
+      <p class="text-xs sm:text-sm text-[#68625B] leading-relaxed">
+        現代語訳や解説とともに和歌を味わえるほか、<%= link_to '百人一首一覧', poems_path, class: 'text-[#22272B] underline underline-offset-4 hover:text-[#9A7B4F] transition' %>から歌を探すこともできます。
+      </p>
+    </div>
+  </div>
 </div>

@@ -1,21 +1,21 @@
-<div class="max-w-md mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
-  <h1 class="text-2xl font-bold mb-6 text-center text-gray-800">マイページ</h1>
+<div class="max-w-md mx-4 sm:mx-auto mt-10 mb-12 p-6 sm:p-8 bg-white rounded-sm border border-[#E6E1D6]">
+  <h1 class="font-serif text-2xl font-semibold mb-6 text-center text-[#22272B] tracking-wider">マイページ</h1>
 
   <div class="space-y-4">
     <div>
-      <label class="block text-sm font-medium text-gray-500">お名前</label>
-      <p class="mt-1 text-lg text-gray-800 font-semibold"><%= @user.name %></p>
+      <label class="block text-xs font-medium text-[#736D65] tracking-wider">お名前</label>
+      <p class="mt-1 font-serif text-lg text-[#22272B] font-medium"><%= @user.name %></p>
     </div>
 
-    <hr class="border-gray-200" />
+    <hr class="border-[#E6E1D6]" />
 
     <div>
-      <label class="block text-sm font-medium text-gray-500">メールアドレス</label>
-      <p class="mt-1 text-lg text-gray-800"><%= @user.email %></p>
+      <label class="block text-xs font-medium text-[#736D65] tracking-wider">メールアドレス</label>
+      <p class="mt-1 text-base text-[#22272B]"><%= @user.email %></p>
     </div>
 
     <div class="pt-4 flex justify-center">
-      <%= link_to '編集する', edit_user_path(@user), class: 'w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded transition' %>
+      <%= link_to '編集する', edit_user_path(@user), class: 'w-full text-center bg-[#22272B] hover:bg-[#384047] text-[#F9F7F3] py-2.5 px-4 rounded-sm text-xs tracking-widest transition' %>
     </div>
   </div>
 </div>
