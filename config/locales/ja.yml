@@ -1,0 +1,24 @@
+ja:
+  activerecord:
+    models:
+      user: ユーザー
+      diary: 日記
+      poem: 和歌
+    attributes:
+      user:
+        name: ユーザー名
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認）
+      diary:
+        title: タイトル
+        body: 本文
+        written_on: 日付
+  errors:
+    messages:
+      blank: を入力してください
+      too_short: は%{count}文字以上で入力してください
+      too_long: は%{count}文字以内で入力してください
+      taken: はすでに存在します
+      confirmation: と%{attribute}の入力が一致しません
+      invalid: は不正な値です
